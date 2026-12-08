@@ -266,7 +266,8 @@ public sealed partial class SettingsPage : Page, IUnsavedEditor
 
     private async void AppFontSizeRadioButtons_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_suppressSettingChanges || AppFontSizeRadioButtons.SelectedItem is not RadioButton { Tag: string value }) return;
+        if (_suppressSettingChanges || AppFontSizeRadioButtons.SelectedItem is not RadioButton { Tag: string value } ||
+            !AppFontSize.HasChanged(value, _selectedFontSize)) return;
         ThemeComboBox.IsEnabled = AccentColorComboBox.IsEnabled = AppFontSizeRadioButtons.IsEnabled = false;
         var saved = false;
         try

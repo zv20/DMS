@@ -30,6 +30,16 @@ public sealed class AppearanceSettingsTests
         Assert.Equal(expected, AppFontSize.Scale(value), precision: 8);
     }
 
+    [Theory]
+    [InlineData("default", "default", false)]
+    [InlineData("small", "small", false)]
+    [InlineData("large", "default", true)]
+    [InlineData("unexpected", "default", false)]
+    public void AppFontSizeOnlyChangesWhenSelectionDiffers(string selected, string current, bool expected)
+    {
+        Assert.Equal(expected, AppFontSize.HasChanged(selected, current));
+    }
+
     [Fact]
     public async Task MissingFontSizeDefaultsToDefault()
     {

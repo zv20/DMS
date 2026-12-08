@@ -22,4 +22,7 @@ public static class AppFontSize
         ExtraLarge => 18d / 14d,
         _ => 1d
     };
+
+    public static bool HasChanged(string? selected, string? current)
+        => Normalize(selected) != Normalize(current);
 }
