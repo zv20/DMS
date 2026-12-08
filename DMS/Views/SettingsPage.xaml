@@ -15,7 +15,7 @@
             </Grid.ColumnDefinitions>
         <StackPanel Spacing="8" HorizontalAlignment="Stretch">
             <Expander IsExpanded="True" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
-                <Expander.Header><TextBlock FontSize="16" FontWeight="SemiBold" x:Uid="SettingsLanguageAppearance" /></Expander.Header>
+                <Expander.Header><TextBlock FontSize="{ThemeResource DmsSectionFontSize}" FontWeight="SemiBold" x:Uid="SettingsLanguageAppearance" /></Expander.Header>
                 <StackPanel>
                     <local:WrappingPanel>
                         <ComboBox x:Name="LanguageComboBox" Margin="0,0,12,6" Header="Language" SelectionChanged="LanguageComboBox_SelectionChanged" x:Uid="Text_Language_89b86a">
@@ -36,6 +36,12 @@
                             <ComboBoxItem Tag="teal" Content="🟢 Teal"  x:Uid="Text_Teal_ee7cb9" />
                         </ComboBox>
                     </local:WrappingPanel>
+                    <RadioButtons x:Name="AppFontSizeRadioButtons" Header="App font size" SelectionChanged="AppFontSizeRadioButtons_SelectionChanged" x:Uid="AppFontSize">
+                        <RadioButton Tag="small" Content="Small" x:Uid="AppFontSizeSmall" />
+                        <RadioButton Tag="default" Content="Default" x:Uid="AppFontSizeDefault" />
+                        <RadioButton Tag="large" Content="Large" x:Uid="AppFontSizeLarge" />
+                        <RadioButton Tag="extra-large" Content="Extra large" x:Uid="AppFontSizeExtraLarge" />
+                    </RadioButtons>
                     <TextBlock x:Name="LanguageStatus" TextWrapping="Wrap" />
                     <TextBlock x:Name="AppearanceStatus" TextWrapping="Wrap" />
                 </StackPanel>
@@ -43,7 +49,7 @@
 
             <!-- Planning Section -->
             <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
-                <Expander.Header><TextBlock Text="📅 Planning" FontSize="16" FontWeight="SemiBold" x:Uid="Text_Planning_53aa11" /></Expander.Header>
+                <Expander.Header><TextBlock Text="📅 Planning" FontSize="{ThemeResource DmsSectionFontSize}" FontWeight="SemiBold" x:Uid="Text_Planning_53aa11" /></Expander.Header>
                 <StackPanel Margin="16,8,16,16" Spacing="12">
 
                     <ToggleSwitch x:Name="WeekendPlanningToggle" Header="Weekend menus" OffContent="Weekdays only" OnContent="Include Saturday and Sunday" Toggled="WeekendPlanningToggle_Toggled" x:Uid="Text_Weekend_Planning_53aa12" />
@@ -59,7 +65,7 @@
             </Expander>
 
             <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
-                <Expander.Header><TextBlock FontSize="16" FontWeight="SemiBold" x:Uid="SetupSection" /></Expander.Header>
+                <Expander.Header><TextBlock FontSize="{ThemeResource DmsSectionFontSize}" FontWeight="SemiBold" x:Uid="SetupSection" /></Expander.Header>
                 <StackPanel Margin="16,8,16,16" Spacing="12">
                     <TextBlock TextWrapping="Wrap" x:Uid="SetupSectionHint" />
                     <local:WrappingPanel>
@@ -70,7 +76,7 @@
             </Expander>
             <!-- Data Management Section -->
             <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
-                <Expander.Header><TextBlock Text="💾 Data Management" FontSize="16" FontWeight="SemiBold"  x:Uid="Text_Data_Management_a0cf50" /></Expander.Header>
+                <Expander.Header><TextBlock Text="💾 Data Management" FontSize="{ThemeResource DmsSectionFontSize}" FontWeight="SemiBold"  x:Uid="Text_Data_Management_a0cf50" /></Expander.Header>
                 <StackPanel Margin="16,8,16,16" Spacing="12">
 
 
@@ -85,7 +91,7 @@
                     <StackPanel Spacing="8" Margin="0,8,0,0">
                         <Button x:Name="OpenDataFolderButton" Content="📁 Open Data Folder" Click="OpenDataFolderButton_Click" Style="{StaticResource ButtonRevealStyle}"  x:Uid="Text_Open_Data_Folder_7f4c75" />
                     </StackPanel>
-                    <TextBlock Text="🗄️ Database" FontSize="18" FontWeight="SemiBold" Margin="0,12,0,0"  x:Uid="Text_Database_0038a1" />
+                    <TextBlock Text="🗄️ Database" FontSize="{ThemeResource DmsPageTitleFontSize}" FontWeight="SemiBold" Margin="0,12,0,0"  x:Uid="Text_Database_0038a1" />
                     <TextBlock x:Name="DatabaseInfoText" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" TextWrapping="Wrap" />
                     <TextBlock x:Name="DatabaseStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
 
@@ -98,7 +104,7 @@
 
             <!-- Local diagnostic log -->
             <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
-                <Expander.Header><TextBlock FontSize="16" FontWeight="SemiBold" x:Uid="LogViewerTitle" /></Expander.Header>
+                <Expander.Header><TextBlock FontSize="{ThemeResource DmsSectionFontSize}" FontWeight="SemiBold" x:Uid="LogViewerTitle" /></Expander.Header>
                     <StackPanel Margin="16,8,16,16" Spacing="10">
 
                         <TextBlock TextWrapping="Wrap" x:Uid="LogViewerHint" />
@@ -128,15 +134,15 @@
 
             <!-- About Section -->
             <Expander IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
-                <Expander.Header><TextBlock Text="ℹ️ About" FontSize="16" FontWeight="SemiBold"  x:Uid="Text_About_3e3c26" /></Expander.Header>
+                <Expander.Header><TextBlock Text="ℹ️ About" FontSize="{ThemeResource DmsSectionFontSize}" FontWeight="SemiBold"  x:Uid="Text_About_3e3c26" /></Expander.Header>
                 <StackPanel Margin="16,8,16,16" Spacing="8">
 
                     <StackPanel Orientation="Horizontal" Spacing="16">
                         <TextBlock Text="DMS" FontWeight="SemiBold" />
                         <TextBlock x:Name="AppVersionText" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
                     </StackPanel>
-                    <TextBlock Text="WinUI 3 • .NET 10 • SQLite" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" FontSize="12" TextWrapping="Wrap" />
-                    <TextBlock Text="Built for meal planning and recipe management" Foreground="{ThemeResource SystemControlForegroundBaseLowBrush}" FontSize="12" Margin="0,4,0,0"  x:Uid="Text_Built_for_meal_planning_and_recipe_management_49409f" />
+                    <TextBlock Text="WinUI 3 • .NET 10 • SQLite" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" FontSize="{ThemeResource DmsCaptionFontSize}" TextWrapping="Wrap" />
+                    <TextBlock Text="Built for meal planning and recipe management" Foreground="{ThemeResource SystemControlForegroundBaseLowBrush}" FontSize="{ThemeResource DmsCaptionFontSize}" Margin="0,4,0,0"  x:Uid="Text_Built_for_meal_planning_and_recipe_management_49409f" />
                 </StackPanel>
             </Expander>
         </StackPanel>

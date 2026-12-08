@@ -337,7 +337,7 @@ public sealed partial class RecipesPage : Page, IUnsavedEditor
             }
         }
         RebuildAllergensFromIngredients();
-        var ingredientsLabel = new TextBlock { Text = L.Get("Text_Ingredients_f9e84e"), FontSize = 14, FontWeight = FontWeights.SemiBold };
+        var ingredientsLabel = new TextBlock { Text = L.Get("Text_Ingredients_f9e84e"), FontSize = AppearanceService.ScaleFontSize(14), FontWeight = FontWeights.SemiBold };
         panel.Children.Add(ingredientsLabel);
         var ingredientChips = new WrappingPanel { HorizontalAlignment = HorizontalAlignment.Stretch };
         var ingredientSearch = new TextBox { PlaceholderText = L.Get("String_Text_Search_ingredients_540992") };
@@ -526,9 +526,9 @@ public sealed partial class RecipesPage : Page, IUnsavedEditor
         panel.Children.Add(ingredientChips);
 
         // Allergens: searchable dropdown plus removable selected list.
-        panel.Children.Add(new TextBlock { Text = L.Get("RecipeInheritedAllergens"), FontSize = 14, FontWeight = FontWeights.SemiBold });
+        panel.Children.Add(new TextBlock { Text = L.Get("RecipeInheritedAllergens"), FontSize = AppearanceService.ScaleFontSize(14), FontWeight = FontWeights.SemiBold });
         panel.Children.Add(inheritedChips);
-        panel.Children.Add(new TextBlock { Text = L.Get("RecipeAdditionalAllergens"), FontSize = 14, FontWeight = FontWeights.SemiBold });
+        panel.Children.Add(new TextBlock { Text = L.Get("RecipeAdditionalAllergens"), FontSize = AppearanceService.ScaleFontSize(14), FontWeight = FontWeights.SemiBold });
         var allergenSearch = new AutoSuggestBox { PlaceholderText = L.Get("String_Text_Search_allergens_c1743a"), QueryIcon = new SymbolIcon(Symbol.Find) };
         allergenSearch.DisplayMemberPath = "DisplayName";
         allergenSearch.TextMemberPath = "DisplayName";

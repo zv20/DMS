@@ -17,6 +17,7 @@ public sealed partial class SettingsPage : Page, IUnsavedEditor
     private bool _suppressSettingChanges = true;
     private string _selectedTheme = "light";
     private string _selectedAccent = "blue";
+    private string _selectedFontSize = AppFontSize.Default;
     private bool _selectedWeekend;
     private readonly List<(string Id, TextBox Name)> _categoryEditors = [];
     private List<(string Id, string Name)> _savedCategories = [];
@@ -42,7 +43,7 @@ public sealed partial class SettingsPage : Page, IUnsavedEditor
         {
             App.Logger.LogError(ex, "Could not load settings");
             DatabaseInfoText.Text = L.Get("LogViewerSettingsLoadFailed");
-            LanguageComboBox.IsEnabled = ThemeComboBox.IsEnabled = AccentColorComboBox.IsEnabled = WeekendPlanningToggle.IsEnabled = false;
+            LanguageComboBox.IsEnabled = ThemeComboBox.IsEnabled = AccentColorComboBox.IsEnabled = AppFontSizeRadioButtons.IsEnabled = WeekendPlanningToggle.IsEnabled = false;
             MealsPerDayBox.IsEnabled = SavePlanningButton.IsEnabled = AddMealCategoryButton.IsEnabled = false;
         }
         RefreshLogViewer();
@@ -123,9 +124,11 @@ public sealed partial class SettingsPage : Page, IUnsavedEditor
             LogRetentionComboBox.SelectedItem = LogRetentionComboBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => i.Tag?.ToString() == settings.LogRetentionDays.ToString()) ?? LogRetentionComboBox.Items[2];
             _selectedTheme = settings.Theme;
             _selectedAccent = settings.AccentColor;
+            _selectedFontSize = settings.FontSize;
             _selectedWeekend = settings.WeekendPlanningEnabled;
             ThemeComboBox.SelectedItem = ThemeComboBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => i.Tag?.ToString() == settings.Theme) ?? ThemeComboBox.Items[0];
             AccentColorComboBox.SelectedItem = AccentColorComboBox.Items.Cast<ComboBoxItem>().FirstOrDefault(i => i.Tag?.ToString() == settings.AccentColor) ?? AccentColorComboBox.Items[0];
+            AppFontSizeRadioButtons.SelectedItem = AppFontSizeRadioButtons.Items.Cast<RadioButton>().FirstOrDefault(i => i.Tag?.ToString() == settings.FontSize) ?? AppFontSizeRadioButtons.Items[1];
             WeekendPlanningToggle.IsOn = settings.WeekendPlanningEnabled;
             MealsPerDayBox.Value = settings.MealsPerDay;
             MealCategoryRows.Children.Clear();
@@ -218,7 +221,7 @@ public sealed partial class SettingsPage : Page, IUnsavedEditor
     {
         if (_suppressSettingChanges || sender is not ComboBox { SelectedItem: ComboBoxItem { Tag: string value } } comboBox) return;
         var isTheme = comboBox == ThemeComboBox;
-        ThemeComboBox.IsEnabled = AccentColorComboBox.IsEnabled = false;
+        ThemeComboBox.IsEnabled = AccentColorComboBox.IsEnabled = AppFontSizeRadioButtons.IsEnabled = false;
         var saved = false;
         try
         {
@@ -258,7 +261,49 @@ public sealed partial class SettingsPage : Page, IUnsavedEditor
             }
             AppearanceStatus.Text = L.Get(saved ? "LogViewerSavedApplyFailed" : "DataSaveFailed");
         }
-        finally { ThemeComboBox.IsEnabled = AccentColorComboBox.IsEnabled = true; }
+        finally { ThemeComboBox.IsEnabled = AccentColorComboBox.IsEnabled = AppFontSizeRadioButtons.IsEnabled = true; }
+    }
+
+    private async void AppFontSizeRadioButtons_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppressSettingChanges || AppFontSizeRadioButtons.SelectedItem is not RadioButton { Tag: string value }) return;
+        ThemeComboBox.IsEnabled = AccentColorComboBox.IsEnabled = AppFontSizeRadioButtons.IsEnabled = false;
+        var saved = false;
+        try
+        {
+            if (!await CanLeaveAsync())
+            {
+                _suppressSettingChanges = true;
+                try { AppFontSizeRadioButtons.SelectedItem = AppFontSizeRadioButtons.Items.Cast<RadioButton>().FirstOrDefault(item => item.Tag?.ToString() == _selectedFontSize) ?? AppFontSizeRadioButtons.Items[1]; }
+                finally { _suppressSettingChanges = false; }
+                return;
+            }
+            var settings = await _databaseService.GetSettingsAsync() ?? new AppSettings();
+            settings.FontSize = value;
+            await _databaseService.SaveSettingsAsync(settings);
+            saved = true;
+            _selectedFontSize = AppFontSize.Normalize(value);
+            AppearanceService.ApplyFontSize(_selectedFontSize);
+            AppearanceStatus.Text = "";
+            App.ReloadLanguage();
+        }
+        catch (Exception ex)
+        {
+            if (saved) App.Logger.LogError(ex, "Saved app font size but could not apply it");
+            else
+            {
+                App.Logger.LogError(ex, "Could not save app font size");
+                _suppressSettingChanges = true;
+                try
+                {
+                    AppFontSizeRadioButtons.SelectedItem = AppFontSizeRadioButtons.Items.Cast<RadioButton>()
+                        .FirstOrDefault(item => item.Tag?.ToString() == _selectedFontSize) ?? AppFontSizeRadioButtons.Items[1];
+                }
+                finally { _suppressSettingChanges = false; }
+            }
+            AppearanceStatus.Text = L.Get(saved ? "LogViewerSavedApplyFailed" : "DataSaveFailed");
+        }
+        finally { ThemeComboBox.IsEnabled = AccentColorComboBox.IsEnabled = AppFontSizeRadioButtons.IsEnabled = true; }
     }
 
     private void AddCategoryEditor(string id, string name)

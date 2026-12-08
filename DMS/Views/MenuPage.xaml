@@ -4,7 +4,7 @@
    <Border Margin="2" Padding="10,7" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6">
     <StackPanel Spacing="2">
      <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
-     <local:InlineRecipeIngredients Items="{x:Bind IngredientItems}" FontSize="12" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
+     <local:InlineRecipeIngredients Items="{x:Bind IngredientItems}" FontSize="{ThemeResource DmsCaptionFontSize}" Foreground="{ThemeResource SystemControlForegroundBaseMediumBrush}" />
     </StackPanel>
    </Border>
   </DataTemplate>
@@ -16,7 +16,7 @@
     <Button x:Name="MonthlyButton" Content="Monthly" Click="Monthly_Click" x:Uid="Text_Monthly_d31edb" /><Button x:Name="WeeklyButton" Content="Weekly" Click="Weekly_Click" x:Uid="Text_Weekly_158f3d" />
     <Button Content="←" Click="Previous_Click"/><Button Content="Today" Click="Today_Click" x:Uid="Text_Today_24345a" /><Button Content="→" Click="Next_Click"/>
    </StackPanel></ScrollViewer>
-   <TextBlock x:Name="PeriodLabel" Grid.Column="1" VerticalAlignment="Center" FontSize="18" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+   <TextBlock x:Name="PeriodLabel" Grid.Column="1" VerticalAlignment="Center" FontSize="{ThemeResource DmsPageTitleFontSize}" HorizontalAlignment="Center" TextWrapping="Wrap"/>
    <StackPanel x:Name="OutputActions" Grid.Column="2" Orientation="Horizontal" Spacing="8">
     <Button x:Name="PrintOutputButton" Click="PrintOutput_Click" Style="{StaticResource AccentButtonStyle}"><StackPanel Orientation="Horizontal" Spacing="6"><SymbolIcon Symbol="Print" /><TextBlock x:Uid="MenuPrint" /></StackPanel></Button>
     <Button x:Name="ExportOutputButton" Click="ExportOutput_Click"><StackPanel Orientation="Horizontal" Spacing="6"><SymbolIcon Symbol="Share" /><TextBlock x:Uid="MenuExport" /></StackPanel></Button>

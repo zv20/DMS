@@ -159,6 +159,7 @@ public partial class App : Application
         LogStore.SetRetentionDays(settings.LogRetentionDays);
         Localization.Apply(settings.Language);
         AppearanceService.ApplyAccent(settings.AccentColor);
+        AppearanceService.ApplyFontSize(settings.FontSize);
     }
 
     private static IServiceProvider ConfigureServices()

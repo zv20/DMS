@@ -56,6 +56,11 @@
   <data name="Text_Weekend_Planning_Hint_53aa13.Text" xml:space="preserve"><value>Weekend days are disabled by default.</value></data>
   <data name="Text_About_3e3c26.Text" xml:space="preserve"><value>ℹ️ About</value></data>
   <data name="Text_Accent_Color_2bef52.Header" xml:space="preserve"><value>Accent Color</value></data>
+  <data name="AppFontSize.Header" xml:space="preserve"><value>App font size</value></data>
+  <data name="AppFontSizeSmall.Content" xml:space="preserve"><value>Small</value></data>
+  <data name="AppFontSizeDefault.Content" xml:space="preserve"><value>Default</value></data>
+  <data name="AppFontSizeLarge.Content" xml:space="preserve"><value>Large</value></data>
+  <data name="AppFontSizeExtraLarge.Content" xml:space="preserve"><value>Extra large</value></data>
   <data name="Text_Add_Allergen_3f78ad" xml:space="preserve"><value>Add Allergen</value></data>
   <data name="Text_Add_Allergen_a0c094.Content" xml:space="preserve"><value>➕ Add Allergen</value></data>
   <data name="Text_Add_Ingredient_73b214" xml:space="preserve"><value>Add Ingredient</value></data>

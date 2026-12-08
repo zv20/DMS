@@ -49,7 +49,7 @@
                             <Border Width="36" Height="36" Background="{x:Bind ColorBrush}" CornerRadius="8" VerticalAlignment="Center"><TextBlock Text="{x:Bind Icon}" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
                             <StackPanel Spacing="4" VerticalAlignment="Center" Grid.Column="1">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Text="{x:Bind DisplayName}" Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{x:Bind DisplayName}" Foreground="{ThemeResource SystemControlForegroundBaseHighBrush}" FontSize="{ThemeResource DmsSubtitleFontSize}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="8" Grid.Column="2" VerticalAlignment="Center">
@@ -80,7 +80,7 @@
                 Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="12">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                    <TextBlock x:Name="EditorTitle" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock x:Name="EditorTitle" FontSize="{ThemeResource DmsHeadingFontSize}" FontWeight="SemiBold" VerticalAlignment="Center" />
                     <Button x:Name="EditorCloseButton" Grid.Column="1" Content="✕" />
                 </Grid>
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">

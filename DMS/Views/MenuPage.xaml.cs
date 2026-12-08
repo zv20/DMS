@@ -416,7 +416,7 @@ public sealed partial class MenuPage : Page, IUnsavedEditor
         var select = new Button { Width = 36, Height = 32, MinWidth = 0, Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Top };
         var categoryMenu = new MenuFlyout();
         select.Flyout = categoryMenu;
-        var search = new AutoSuggestBox { PlaceholderText = L.Get("Text_Select_recipe_c2831b"), Text = current?.Name ?? "", FontSize = 15, MinWidth = 0, TextMemberPath = "Name", ItemTemplate = (DataTemplate)Resources["PlannerRecipeSuggestionTemplate"], Style = (Style)Application.Current.Resources["PlannerRecipeSuggestStyle"] };
+        var search = new AutoSuggestBox { PlaceholderText = L.Get("Text_Select_recipe_c2831b"), Text = current?.Name ?? "", FontSize = AppearanceService.ScaleFontSize(15), MinWidth = 0, TextMemberPath = "Name", ItemTemplate = (DataTemplate)Resources["PlannerRecipeSuggestionTemplate"], Style = (Style)Application.Current.Resources["PlannerRecipeSuggestStyle"] };
         ToolTipService.SetToolTip(search, current?.Name ?? "");
         search.SizeChanged += (_, args) =>
         {
@@ -427,7 +427,7 @@ public sealed partial class MenuPage : Page, IUnsavedEditor
                 search.InvalidateMeasure();
             });
         };
-        var status = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
+        var status = new TextBlock { FontSize = AppearanceService.ScaleFontSize(12), TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
         var retry = new Button { Content = L.Get("RetryAction"), MinWidth = 0, Visibility = Visibility.Collapsed };
         bool saving = false, hasPending = false;
         Recipe? pendingRecipe = null;

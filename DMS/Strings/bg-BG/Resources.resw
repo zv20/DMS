@@ -56,6 +56,11 @@
   <data name="Text_Weekend_Planning_Hint_53aa13.Text" xml:space="preserve"><value>Дните през уикенда са изключени по подразбиране.</value></data>
   <data name="Text_About_3e3c26.Text" xml:space="preserve"><value>ℹ️ За приложението</value></data>
   <data name="Text_Accent_Color_2bef52.Header" xml:space="preserve"><value>Акцентен цвят</value></data>
+  <data name="AppFontSize.Header" xml:space="preserve"><value>Размер на шрифта в приложението</value></data>
+  <data name="AppFontSizeSmall.Content" xml:space="preserve"><value>Малък</value></data>
+  <data name="AppFontSizeDefault.Content" xml:space="preserve"><value>По подразбиране</value></data>
+  <data name="AppFontSizeLarge.Content" xml:space="preserve"><value>Голям</value></data>
+  <data name="AppFontSizeExtraLarge.Content" xml:space="preserve"><value>Много голям</value></data>
   <data name="Text_Add_Allergen_3f78ad" xml:space="preserve"><value>Добавяне на алерген</value></data>
   <data name="Text_Add_Allergen_a0c094.Content" xml:space="preserve"><value>➕ Добавяне на алерген</value></data>
   <data name="Text_Add_Ingredient_73b214" xml:space="preserve"><value>Добавяне на съставка</value></data>

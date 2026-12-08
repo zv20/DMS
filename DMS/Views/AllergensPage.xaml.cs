@@ -144,7 +144,7 @@ public sealed partial class AllergensPage : Page, IUnsavedEditor
         nameBox.TextChanged += (_, _) => UpdateDuplicateWarning();
         UpdateDuplicateWarning();
 
-        panel.Children.Add(new TextBlock { Text = L.Get("AllergenIcon"), FontSize = 14, FontWeight = FontWeights.SemiBold });
+        panel.Children.Add(new TextBlock { Text = L.Get("AllergenIcon"), FontSize = AppearanceService.ScaleFontSize(14), FontWeight = FontWeights.SemiBold });
         var iconPanel = new WrappingPanel { HorizontalAlignment = HorizontalAlignment.Stretch };
         string[] iconOptions = ["⚠️", "🌾", "🦐", "🥚", "🐟", "🥜", "🫛", "🥛", "🌰", "🥬", "🟡", "⚗️", "🌸", "🐚", "🍞", "🧀", "🍎", "🍄", "🌱", "❗"];
         var selectedIcon = string.IsNullOrWhiteSpace(allergen.Icon) ? "⚠️" : allergen.Icon;
@@ -159,7 +159,7 @@ public sealed partial class AllergensPage : Page, IUnsavedEditor
         }
         panel.Children.Add(iconPanel);
 
-        var colorLabel = new TextBlock { Text = L.Get("Text_Color_1d0c83"), FontSize = 14, FontWeight = FontWeights.SemiBold };
+        var colorLabel = new TextBlock { Text = L.Get("Text_Color_1d0c83"), FontSize = AppearanceService.ScaleFontSize(14), FontWeight = FontWeights.SemiBold };
         panel.Children.Add(colorLabel);
         var picker = new ColorPicker { Color = AllergenItemViewModel.ParseColorHex(allergen.Color), ColorSpectrumShape = ColorSpectrumShape.Ring,
             IsAlphaEnabled = false, IsHexInputVisible = true, Width = 288 };

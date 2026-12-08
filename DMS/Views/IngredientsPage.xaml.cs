@@ -146,7 +146,7 @@ public sealed partial class IngredientsPage : Page, IUnsavedEditor
         UpdateDuplicateWarning();
 
         // Allergens
-        var allergensLabel = new TextBlock { Text = L.Get("Text_Allergens_537261"), FontSize = 14, FontWeight = FontWeights.SemiBold };
+        var allergensLabel = new TextBlock { Text = L.Get("Text_Allergens_537261"), FontSize = AppearanceService.ScaleFontSize(14), FontWeight = FontWeights.SemiBold };
         panel.Children.Add(allergensLabel);
         var selectedAllergens = new ObservableCollection<string>(ingredient.Allergens.Distinct(StringComparer.OrdinalIgnoreCase));
         var allergenSearch = new AutoSuggestBox { PlaceholderText = L.Get("String_Text_Search_allergens_c1743a"), QueryIcon = new SymbolIcon(Symbol.Find), DisplayMemberPath = "DisplayName", TextMemberPath = "DisplayName" };

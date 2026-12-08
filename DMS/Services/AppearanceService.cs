@@ -7,6 +7,25 @@ namespace DMS.Services;
 
 public static class AppearanceService
 {
+    private static double _fontScale = 1;
+
+    public static void ApplyFontSize(string? fontSize)
+    {
+        _fontScale = AppFontSize.Scale(fontSize);
+        var resources = Application.Current.Resources;
+        SetDouble(resources, "DmsCaptionFontSize", 12);
+        SetDouble(resources, "DmsBodyFontSize", 14);
+        SetDouble(resources, "DmsSubtitleFontSize", 15);
+        SetDouble(resources, "DmsSectionFontSize", 16);
+        SetDouble(resources, "DmsPageTitleFontSize", 18);
+        SetDouble(resources, "DmsHeadingFontSize", 20);
+        SetDouble(resources, "DmsTitleFontSize", 28);
+        SetDouble(resources, "DmsStartupTitleFontSize", 32);
+        SetDouble(resources, "ControlContentThemeFontSize", 14);
+    }
+
+    public static double ScaleFontSize(double fontSize) => Math.Round(fontSize * _fontScale, MidpointRounding.AwayFromZero);
+
     public static void ApplyAccent(string accent)
     {
         var color = accent switch
@@ -50,6 +69,9 @@ public static class AppearanceService
         if (resources[key] is SolidColorBrush brush) brush.Color = color;
         else resources[key] = new SolidColorBrush(color);
     }
+
+    private static void SetDouble(ResourceDictionary resources, string key, double baseSize)
+        => resources[key] = ScaleFontSize(baseSize);
 
     private static Color Lighten(Color color, double amount) => Color.FromArgb(color.A,
         (byte)(color.R + (255 - color.R) * amount),

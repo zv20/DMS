@@ -6,7 +6,7 @@
 
     <Application.Resources>
         <ResourceDictionary>
-            <!-- These are changed by Settings without recreating the application window. -->
+            <!-- Accent resources update in the active window; font resources are applied before a refreshed window loads. -->
             <SolidColorBrush x:Key="DmsNavForeground" Color="White" />
             <SolidColorBrush x:Key="DmsNavHoverForeground" Color="White" />
             <SolidColorBrush x:Key="DmsNavPressedForeground" Color="White" />
@@ -15,6 +15,17 @@
             <SolidColorBrush x:Key="DmsAccentPressedBrush" Color="#FF005AAB" />
             <SolidColorBrush x:Key="DmsAccentSubtleBrush" Color="#FF0067C0" Opacity="0.12" />
             <SolidColorBrush x:Key="DmsAccentSubtlePressedBrush" Color="#FF0067C0" Opacity="0.20" />
+            <x:Double x:Key="DmsCaptionFontSize">12</x:Double>
+            <x:Double x:Key="DmsBodyFontSize">14</x:Double>
+            <x:Double x:Key="DmsSubtitleFontSize">15</x:Double>
+            <x:Double x:Key="DmsSectionFontSize">16</x:Double>
+            <x:Double x:Key="DmsPageTitleFontSize">18</x:Double>
+            <x:Double x:Key="DmsHeadingFontSize">20</x:Double>
+            <x:Double x:Key="DmsTitleFontSize">28</x:Double>
+            <x:Double x:Key="DmsStartupTitleFontSize">32</x:Double>
+            <Style TargetType="TextBlock">
+                <Setter Property="FontSize" Value="{ThemeResource DmsBodyFontSize}" />
+            </Style>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
                 <ResourceDictionary Source="Styles/Styles.xaml" />

@@ -68,8 +68,8 @@ internal static class SetupWizard
         void Render()
         {
             sidebar.Children.Clear();
-            sidebar.Children.Add(new TextBlock { Text = "DMS", FontSize = 18, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Foreground = (Brush)Application.Current.Resources["DmsAccentBrush"] });
-            sidebar.Children.Add(new TextBlock { Text = T("Set up your kitchen", "Настройте вашата кухня"), FontSize = 25, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+            sidebar.Children.Add(new TextBlock { Text = "DMS", FontSize = AppearanceService.ScaleFontSize(18), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, Foreground = (Brush)Application.Current.Resources["DmsAccentBrush"] });
+            sidebar.Children.Add(new TextBlock { Text = T("Set up your kitchen", "Настройте вашата кухня"), FontSize = AppearanceService.ScaleFontSize(25), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
             sidebar.Children.Add(new TextBlock { Text = T($"Step {step + 1} of 5", $"Стъпка {step + 1} от 5"), Opacity = 0.7 });
             if (step == 0)
             {
